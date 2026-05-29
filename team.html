@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team — Labor Market Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Team page hero photo — top-aligned so the building facade shows */
+    .hero { background-image: url('Sam-Walton-Hall-GO-04.jpg'); background-position: center top; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Sticky bar (same as project page) ────────────────── -->
+  <div class="sticky-bar" id="sticky-bar">
+    <a href="overview.html" class="sticky-brand">Labor Market Insights</a>
+    <nav class="sticky-nav">
+      <a href="overview.html" class="sticky-link">Overview</a>
+      <span class="nav-divider">|</span>
+      <div class="nav-item">
+        <a href="projects.html" class="sticky-link">Projects</a>
+        <div class="nav-dropdown">
+          <a href="projects/speed-and-structure/index.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Speed + Structure</span>
+            <em class="nav-dropdown-role">Active · Lead: Stephen</em>
+          </a>
+        </div>
+      </div>
+      <span class="nav-divider">|</span>
+      <div class="nav-item">
+        <a href="team.html" class="sticky-link sticky-link--active">Team</a>
+        <div class="nav-dropdown">
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Beila LeBoeuf</span>
+            <em class="nav-dropdown-role">Head of Labor Market Intelligence</em>
+          </a>
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Stephen Lynch</span>
+            <em class="nav-dropdown-role">Workforce Intelligence Strategy Lead</em>
+          </a>
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Melissa Landers</span>
+            <em class="nav-dropdown-role">Principal, Data Analyst</em>
+          </a>
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Josh Witter</span>
+            <em class="nav-dropdown-role">Senior Manager, Economist</em>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ─── Hero — nav scrolls with page ────────────────────── -->
+  <section class="hero hero--photo" id="hero">
+    <header class="site-header">
+      <div class="site-header-top">
+        <a href="overview.html" class="site-brand">Labor Market Insights</a>
+      </div>
+      <nav class="site-header-nav">
+        <a href="overview.html" class="site-link">Overview</a>
+        <span class="nav-divider">|</span>
+        <div class="nav-item">
+          <a href="projects.html" class="site-link">Projects</a>
+          <div class="nav-dropdown">
+            <a href="projects/speed-and-structure/index.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Speed + Structure</span>
+              <em class="nav-dropdown-role">Active · Lead: Stephen</em>
+            </a>
+          </div>
+        </div>
+        <span class="nav-divider">|</span>
+        <div class="nav-item">
+          <a href="team.html" class="site-link site-link--active">Team</a>
+          <div class="nav-dropdown">
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Beila LeBoeuf</span>
+              <em class="nav-dropdown-role">Head of Labor Market Intelligence</em>
+            </a>
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Stephen Lynch</span>
+              <em class="nav-dropdown-role">Workforce Intelligence Strategy Lead</em>
+            </a>
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Melissa Landers</span>
+              <em class="nav-dropdown-role">Principal, Data Analyst</em>
+            </a>
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Josh Witter</span>
+              <em class="nav-dropdown-role">Senior Manager, Economist</em>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="hero-inner">
+      <div class="hero-nameplate">
+        <h1 class="hero-title">The Team</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Team Section ─────────────────────────────────────── -->
+  <main class="page-content">
+    <div class="container">
+
+      <!-- 4-card grid -->
+      <div class="team-grid" id="team-grid">
+        <!-- populated by team.js -->
+      </div>
+
+      <!-- Peek panel — appears on hover/click for non-Beila members -->
+      <div class="peek-panel" id="peek-panel" aria-hidden="true">
+        <div class="peek-panel-inner">
+
+          <div class="peek-header">
+            <div>
+              <p class="peek-name" id="peek-name"></p>
+              <p class="peek-title" id="peek-title"></p>
+            </div>
+            <button class="peek-close" id="peek-close" aria-label="Close">✕</button>
+          </div>
+
+          <hr class="peek-divider">
+
+          <div class="peek-body">
+            <div class="peek-col">
+              <span class="peek-section-label">Active Projects</span>
+              <div class="peek-projects" id="peek-projects"></div>
+            </div>
+            <div class="peek-col">
+              <span class="peek-section-label" id="peek-impact-type"></span>
+              <p class="peek-impact" id="peek-impact"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ─── Footer ───────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <span class="footer-team">Labor Market Insights</span>
+    <span class="footer-unit">Walmart People Analytics</span>
+  </footer>
+
+  <script src="team-data.js"></script>
+  <script src="team.js"></script>
+</body>
+</html>

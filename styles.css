@@ -1,0 +1,844 @@
+/* ================================================================
+   WII Portfolio — styles.css
+   Design inspired by Newmont / Barrick project pages
+   ================================================================ */
+
+/* ── Custom Properties ──────────────────────────────────────── */
+:root {
+  --navy:           #0F2044;
+  --navy-dark:      #070D1D;
+  --navy-mid:       #1B3A6B;
+  --gold:           #B8960C;
+  --gold-light:     #D4AC10;
+  --text:           #0F2044;
+  --text-body:      #1a2c45;
+  --text-muted:     #5C6E8A;
+  --border:         #D4DCEB;
+  --bg:             #FFFFFF;
+  --bg-subtle:      #F4F7FC;
+
+  --status-active:   #0A7A4B;
+  --status-complete: #1E5AAB;
+  --status-hold:     #B85C00;
+  --status-draft:    #5C6E8A;
+
+  --nav-h:          124px;  /* row 1 (80px) + row 2 (44px) */
+  --container-max:  1100px;
+  --pad:            clamp(1.5rem, 4vw, 4rem);
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+  /* ── Hero height ────────────────────────────────────────────
+     One value. All pages use this. Change here = changes everywhere.
+  ──────────────────────────────────────────────────────────── */
+  --hero-h: 68vh;
+
+  /* ── Type scale ─────────────────────────────────────────────
+     Pick from this scale for any new text element.
+     text-2xs  → eyebrow labels, metadata tags, status labels
+     text-xs   → secondary UI, button text, hints
+     text-sm   → supporting body text, captions
+     text-base → primary body copy
+     text-lg   → emphasized body, impact statements
+     text-xl   → brand name, subheadings
+  ──────────────────────────────────────────────────────────── */
+  --text-2xs:   0.625rem;
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.15rem;
+  --text-xl:    1.35rem;
+
+  /* ── Spacing scale ──────────────────────────────────────────
+     Use these for margin, padding, and gap values.
+     Multiplier of 0.25rem (4px base unit).
+  ──────────────────────────────────────────────────────────── */
+  --space-1:   0.25rem;   /*  4px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+
+  /* ── Transitions ────────────────────────────────────────────
+     Standard durations for interactive elements.
+  ──────────────────────────────────────────────────────────── */
+  --ease-fast:     0.2s ease;
+  --ease-reveal:   0.35s ease;
+  --ease-slide:    0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+hr { border: none; }
+
+/* ── Sticky bar — fixed, slides in from right once hero scrolls away */
+.sticky-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 300;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  background: rgba(7, 13, 29, 0.97);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+  /* starts off-screen to the right */
+  transform: translateX(100%);
+  transition: transform var(--ease-slide);
+}
+
+.sticky-bar.visible {
+  transform: translateX(0);
+}
+
+.sticky-brand {
+  font-size: var(--text-base);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.sticky-nav {
+  display: flex;
+  align-items: center;
+}
+
+.sticky-link {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  padding: 0 var(--space-3);
+  transition: color var(--ease-fast);
+}
+
+.sticky-link:hover   { color: #ffffff; }
+.sticky-link--active { color: #ffffff; }
+
+/* ── Site Header — inside hero, scrolls with the page naturally ── */
+.site-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  background: transparent;
+}
+
+/* Row 1: Brand name — top-left of hero */
+.site-header-top {
+  display: flex;
+  align-items: flex-end;
+  height: 80px;
+  padding: 0 var(--pad);
+  padding-bottom: 0.75rem;
+}
+
+.site-brand {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Row 2: Nav tabs — centered, float over image */
+.site-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 44px;
+  padding: 0 var(--pad);
+}
+
+.site-link {
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.70);
+  transition: color var(--ease-fast);
+  padding: 0 var(--space-3);
+}
+
+.site-link:hover   { color: #ffffff; }
+.site-link--active { color: #ffffff; }
+
+.nav-divider {
+  color: rgba(255, 255, 255, 0.30);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero {
+  position: relative;   /* contains the absolutely-positioned header */
+  min-height: var(--hero-h);
+  background-color: var(--navy-dark);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;     /* nameplate floats in the middle */
+  justify-content: center;
+  padding-top: var(--nav-h);   /* push flex area below the absolute nav */
+}
+
+/* Hero with a background photo — add class="hero hero--photo" */
+.hero--photo {
+  background-image: url('overview-hero.jpg');
+  background-position: center bottom;  /* anchor image so bottom edge sits at hero cutoff */
+}
+
+/* No overlay for photo heroes — raw photo shows through */
+.hero--photo::before {
+  background: none;
+}
+
+/* Gradient overlay — darker at top so floating nav text is readable */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(7,13,29,0.75) 0%,      /* dark at top — nav text lives here */
+      rgba(7,13,29,0.20) 45%,     /* lighter in middle — photo shines through */
+      rgba(7,13,29,0.65) 100%);   /* darker again at bottom — nameplate area */
+  pointer-events: none;
+}
+
+/* Subtle dot texture */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--pad);
+}
+
+/* Semi-transparent nameplate — floats centered in the hero */
+.hero-nameplate {
+  background: rgba(255, 255, 255, 0.75);
+  padding: 1.75rem clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  width: fit-content;
+  max-width: min(700px, 88vw);
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.75rem);
+  font-weight: 900;
+  color: #0F2044;
+  opacity: 1;
+  letter-spacing: -0.025em;
+  line-height: 1.0;
+  position: relative;  /* ensures it renders above the backdrop layer */
+  z-index: 1;
+}
+
+/* ── Page Content ───────────────────────────────────────────── */
+.page-content {
+  background: var(--bg);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5.5rem) var(--pad);
+}
+
+/* ── Split Grid: Narrative + Impact ─────────────────────────── */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+/* ── Narrative ──────────────────────────────────────────────── */
+.narrative-col {
+  padding-top: 0.25rem;
+}
+
+.narrative-text {
+  font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+  line-height: 1.8;
+  color: var(--navy-mid);
+  font-weight: 400;
+}
+
+.narrative-why {
+  margin-top: 1.35rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--text-body);
+  font-style: italic;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--border);
+}
+
+/* ── Impact Column ──────────────────────────────────────────── */
+.impact-card {
+  border-top: 3px solid var(--gold);
+  padding-top: 1.5rem;
+}
+
+.impact-type-label {
+  display: block;
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--space-3);
+}
+
+.impact-statement {
+  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.artifact-section {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.artifact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 2px;
+  transition: color var(--ease-fast), border-color var(--ease-fast);
+}
+
+.artifact-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.artifact-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.artifact-btn:hover .artifact-arrow {
+  transform: translateX(5px);
+}
+
+/* ── Section Divider ────────────────────────────────────────── */
+.section-divider {
+  border-top: 1px solid var(--border);
+  margin: clamp(2rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* ── Key Facts Grid ─────────────────────────────────────────── */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.fact-item {
+  padding: 1.35rem 2.5rem 1.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.fact-label {
+  display: block;
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.fact-value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+/* ── Status Badge ───────────────────────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  top: -1px;
+}
+
+.status-dot--active   { background: var(--status-active); }
+.status-dot--complete { background: var(--status-complete); }
+.status-dot--hold     { background: var(--status-hold); }
+.status-dot--draft    { background: var(--status-draft); }
+
+/* Pulse animation for Active status */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.status-dot--active {
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* ── Project Listing (projects.html) ───────────────────────── */
+.project-listing {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-8);
+  padding-top: var(--space-2);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border-top: 3px solid var(--gold);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: box-shadow var(--ease-fast), transform var(--ease-fast);
+}
+
+.project-card:hover {
+  box-shadow: 0 4px 24px rgba(15, 32, 68, 0.10);
+  transform: translateY(-2px);
+}
+
+.project-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.project-card-name {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.project-card-desc {
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--text-body);
+  flex: 1;
+}
+
+.project-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.project-card-lead {
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.project-card-cta {
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color var(--ease-fast);
+}
+
+.project-card:hover .project-card-cta {
+  color: var(--gold);
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.site-footer {
+  background: var(--navy-dark);
+  padding: 1.5rem var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.footer-team {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Nav Dropdowns ──────────────────────────────────────────── */
+
+/* Wrapper around a nav link that has a dropdown */
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The dropdown panel */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  min-width: 230px;
+  background: rgba(7, 13, 29, 0.97);
+  border-top: 2px solid var(--gold);
+  padding: var(--space-2) 0;
+  z-index: 400;
+  /* hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-6px);
+  transition:
+    opacity    var(--ease-fast),
+    transform  var(--ease-fast),
+    visibility var(--ease-fast);
+}
+
+/* Reveal on hover */
+.nav-item:hover .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Keep panel open when mouse moves into it */
+.nav-dropdown:hover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Individual dropdown row */
+.nav-dropdown-item {
+  display: block;
+  padding: var(--space-3) var(--space-6);
+  text-decoration: none;
+  transition: background var(--ease-fast);
+}
+
+.nav-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Name row */
+.nav-dropdown-name {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.90);
+  letter-spacing: 0.02em;
+}
+
+/* Role / subtitle row */
+.nav-dropdown-role {
+  display: block;
+  font-size: var(--text-2xs);
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+
+/* Dropdown inside the sticky bar sits slightly closer */
+.sticky-nav .nav-dropdown {
+  top: calc(100% + 6px);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-col {
+    order: -1;  /* impact first on mobile — lead with the value */
+  }
+
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-item {
+    padding-right: 0;
+  }
+
+  .site-links {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+}
+
+/* ================================================================
+   Team Page
+   ================================================================ */
+
+/* ── Team grid ──────────────────────────────────────────────── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-8);
+  padding-top: var(--space-2);
+}
+
+/* ── Team card ──────────────────────────────────────────────── */
+.team-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.team-card--interactive {
+  cursor: pointer;
+}
+
+.team-card-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin-bottom: var(--space-5);
+}
+
+.team-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform var(--ease-reveal);
+}
+
+.team-card--interactive:hover .team-card-photo img,
+.team-card--active .team-card-photo img {
+  transform: scale(1.03);
+}
+
+.team-card-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+.team-card-title {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.team-card-bio {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  flex: 1;
+}
+
+.team-card-hint {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--ease-fast), transform var(--ease-fast);
+}
+
+.team-card--interactive:hover .team-card-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Active card state */
+.team-card--active .team-card-name {
+  color: var(--gold);
+}
+
+/* ── Peek panel ─────────────────────────────────────────────── */
+.peek-panel {
+  margin-top: var(--space-10);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    max-height 0.4s ease,
+    opacity    var(--ease-reveal),
+    transform  var(--ease-reveal);
+}
+
+.peek-panel--visible {
+  max-height: 400px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.peek-panel-inner {
+  border-top: 3px solid var(--gold);
+  padding: 2rem 0 2.5rem;
+}
+
+.peek-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.peek-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+.peek-title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.peek-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s;
+  /* hidden until pinned */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.peek-panel--pinned .peek-close {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.peek-close:hover { color: var(--navy); }
+
+.peek-divider {
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+.peek-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.peek-section-label {
+  display: block;
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.peek-project-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.peek-project-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.peek-impact {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--navy);
+}
+
+/* ── Responsive — team ──────────────────────────────────────── */
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .peek-body {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}

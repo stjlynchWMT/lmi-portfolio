@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Labor Market Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ─── Sticky bar ───────────────────────────────────────── -->
+  <div class="sticky-bar" id="sticky-bar">
+    <a href="overview.html" class="sticky-brand">Labor Market Insights</a>
+    <nav class="sticky-nav">
+      <a href="overview.html" class="sticky-link">Overview</a>
+      <span class="nav-divider">|</span>
+      <div class="nav-item">
+        <a href="projects.html" class="sticky-link sticky-link--active">Projects</a>
+        <div class="nav-dropdown">
+          <a href="projects/speed-and-structure/index.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Speed + Structure</span>
+            <em class="nav-dropdown-role">Active · Lead: Stephen</em>
+          </a>
+        </div>
+      </div>
+      <span class="nav-divider">|</span>
+      <div class="nav-item">
+        <a href="team.html" class="sticky-link">Team</a>
+        <div class="nav-dropdown">
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Beila LeBoeuf</span>
+            <em class="nav-dropdown-role">Head of Labor Market Intelligence</em>
+          </a>
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Stephen Lynch</span>
+            <em class="nav-dropdown-role">Workforce Intelligence Strategy Lead</em>
+          </a>
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Melissa Landers</span>
+            <em class="nav-dropdown-role">Principal, Data Analyst</em>
+          </a>
+          <a href="team.html" class="nav-dropdown-item">
+            <span class="nav-dropdown-name">Josh Witter</span>
+            <em class="nav-dropdown-role">Senior Manager, Economist</em>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ─── Hero ─────────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <header class="site-header">
+      <div class="site-header-top">
+        <a href="overview.html" class="site-brand">Labor Market Insights</a>
+      </div>
+      <nav class="site-header-nav">
+        <a href="overview.html" class="site-link">Overview</a>
+        <span class="nav-divider">|</span>
+        <div class="nav-item">
+          <a href="projects.html" class="site-link site-link--active">Projects</a>
+          <div class="nav-dropdown">
+            <a href="projects/speed-and-structure/index.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Speed + Structure</span>
+              <em class="nav-dropdown-role">Active · Lead: Stephen</em>
+            </a>
+          </div>
+        </div>
+        <span class="nav-divider">|</span>
+        <div class="nav-item">
+          <a href="team.html" class="site-link">Team</a>
+          <div class="nav-dropdown">
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Beila LeBoeuf</span>
+              <em class="nav-dropdown-role">Head of Labor Market Intelligence</em>
+            </a>
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Stephen Lynch</span>
+              <em class="nav-dropdown-role">Workforce Intelligence Strategy Lead</em>
+            </a>
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Melissa Landers</span>
+              <em class="nav-dropdown-role">Principal, Data Analyst</em>
+            </a>
+            <a href="team.html" class="nav-dropdown-item">
+              <span class="nav-dropdown-name">Josh Witter</span>
+              <em class="nav-dropdown-role">Senior Manager, Economist</em>
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="hero-inner">
+      <div class="hero-nameplate">
+        <h1 class="hero-title">Projects</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Projects Grid ────────────────────────────────────── -->
+  <main class="page-content">
+    <div class="container">
+
+      <div class="project-listing" id="project-listing">
+
+        <!-- Speed + Structure -->
+        <a href="projects/speed-and-structure/index.html" class="project-card">
+          <div class="project-card-header">
+            <span class="project-card-name">Speed + Structure</span>
+            <span class="status-badge">
+              <span class="status-dot status-dot--active"></span>Active
+            </span>
+          </div>
+          <p class="project-card-desc">A redesigned labor market data pipeline that cuts analyst time-to-insight from weeks to hours.</p>
+          <div class="project-card-meta">
+            <span class="project-card-lead">Lead: Stephen</span>
+            <span class="project-card-cta">View Project →</span>
+          </div>
+        </a>
+
+        <!-- Add new projects below following the same card pattern -->
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ─── Footer ───────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <span class="footer-team">Labor Market Insights</span>
+    <span class="footer-unit">Walmart People Analytics</span>
+  </footer>
+
+  <script>
+    const stickyBar  = document.getElementById('sticky-bar');
+    const heroHeader = document.querySelector('.site-header');
+    if (stickyBar && heroHeader) {
+      const observer = new IntersectionObserver(
+        ([entry]) => stickyBar.classList.toggle('visible', !entry.isIntersecting),
+        { threshold: 0 }
+      );
+      observer.observe(heroHeader);
+    }
+  </script>
+</body>
+</html>
